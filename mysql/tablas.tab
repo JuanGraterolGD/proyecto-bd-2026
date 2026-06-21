@@ -1,0 +1,49 @@
+create database work_order_system;
+use work_order_system;
+
+CREATE TABLE provision (
+    id_provision INT AUTO_INCREMENT PRIMARY KEY,
+    provision_name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE service (
+    id_service INT AUTO_INCREMENT PRIMARY KEY,
+    service_name VARCHAR(150) NOT NULL,
+    is_active TINYINT(1) DEFAULT 1
+);
+
+CREATE TABLE equipment (
+    id_equipment INT AUTO_INCREMENT PRIMARY KEY,
+    equipment_name VARCHAR(150) NOT NULL,
+    is_active TINYINT(1) DEFAULT 1
+);
+
+CREATE TABLE service_provision (
+    id_service INT,
+    id_provision INT
+);
+
+CREATE TABLE equipment_provision (
+    id_equipment INT,
+    id_provision INT
+);
+
+CREATE TABLE offer (
+    id_offer INT AUTO_INCREMENT PRIMARY KEY,
+    offer_name VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE offer_provision (
+    id_offer INT,
+    id_provision INT
+);
+
+CREATE TABLE offer_service (
+    id_offer INT,
+    id_service INT
+);
+
+CREATE TABLE offer_equipment (
+    id_offer INT,
+    id_equipment INT
+);

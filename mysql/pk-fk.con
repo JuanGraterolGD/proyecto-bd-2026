@@ -1,0 +1,39 @@
+-- PRIMARY KEYS 
+
+ALTER TABLE service_provision
+ADD CONSTRAINT pk_service_provision PRIMARY KEY (id_service, id_provision);
+
+ALTER TABLE equipment_provision
+ADD CONSTRAINT pk_equipment_provision PRIMARY KEY (id_equipment, id_provision);
+
+ALTER TABLE offer_provision
+ADD CONSTRAINT pk_offer_provision PRIMARY KEY (id_offer, id_provision);
+
+ALTER TABLE offer_service
+ADD CONSTRAINT pk_offer_service PRIMARY KEY (id_offer, id_service);
+
+ALTER TABLE offer_equipment
+ADD CONSTRAINT pk_offer_equipment PRIMARY KEY (id_offer, id_equipment);
+
+
+-- FOREIGN KEYS
+
+ALTER TABLE service_provision
+ADD CONSTRAINT fk_sp_service FOREIGN KEY (id_service) REFERENCES service(id_service),
+ADD CONSTRAINT fk_sp_provision FOREIGN KEY (id_provision) REFERENCES provision(id_provision);
+
+ALTER TABLE equipment_provision
+ADD CONSTRAINT fk_ep_equipment FOREIGN KEY (id_equipment) REFERENCES equipment(id_equipment),
+ADD CONSTRAINT fk_ep_provision FOREIGN KEY (id_provision) REFERENCES provision(id_provision);
+
+ALTER TABLE offer_provision
+ADD CONSTRAINT fk_op_offer FOREIGN KEY (id_offer) REFERENCES offer(id_offer),
+ADD CONSTRAINT fk_op_provision FOREIGN KEY (id_provision) REFERENCES provision(id_provision);
+
+ALTER TABLE offer_service
+ADD CONSTRAINT fk_os_offer FOREIGN KEY (id_offer) REFERENCES offer(id_offer),
+ADD CONSTRAINT fk_os_service FOREIGN KEY (id_service) REFERENCES service(id_service);
+
+ALTER TABLE offer_equipment
+ADD CONSTRAINT fk_oe_offer FOREIGN KEY (id_offer) REFERENCES offer(id_offer),
+ADD CONSTRAINT fk_oe_equipment FOREIGN KEY (id_equipment) REFERENCES equipment(id_equipment);
